@@ -4,7 +4,7 @@ import AppKit
 
 final class ScanView: NSView, NSServicesMenuRequestor {
     var onStatus: ((String) -> Void)?
-    private let scansDir = URL(fileURLWithPath: FileManager.default.currentDirectoryPath).appendingPathComponent("scans")
+    private let scansDir = URL(fileURLWithPath: ProcessInfo.processInfo.environment["SCANS_DIR"] ?? NSHomeDirectory() + "/Desktop/scans")
 
     override var acceptsFirstResponder: Bool { true }
 
@@ -70,6 +70,8 @@ let appMenu = NSMenu(); appMenu.addItem(withTitle: "Quit", action: #selector(NSA
 appItem.submenu = appMenu
 let fileItem = NSMenuItem(title: "File", action: nil, keyEquivalent: ""); menu.addItem(fileItem)
 fileItem.submenu = NSMenu(title: "File")
+let editItem = NSMenuItem(title: "Edit", action: nil, keyEquivalent: ""); menu.addItem(editItem)
+editItem.submenu = NSMenu(title: "Edit")
 app.mainMenu = menu
 let delegate = AppDelegate(); app.delegate = delegate
 app.run()
