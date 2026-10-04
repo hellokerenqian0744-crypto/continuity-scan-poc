@@ -1,2 +1,4 @@
-scan_poc
+.DS_Store
+.build/
+*.app
 scans/
