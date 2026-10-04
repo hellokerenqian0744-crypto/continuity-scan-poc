@@ -83,5 +83,5 @@ if [ "$1" == "--build-only" ]; then
 fi
 
 echo "🚀 正在启动应用程序..."
-open "${APP_BUNDLE}"
+open --env SCANS_DIR="${SCANS_DIR}" "${APP_BUNDLE}"
 echo "🎉 应用程序已在桌面唤起！"

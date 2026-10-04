@@ -37,8 +37,10 @@ public final class ScannedItemManager {
             scansDirectoryURL = URL(fileURLWithPath: customDir)
         } else {
             // 优先保存在当前工作目录下的 scans/
-            let currentDir = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
-            scansDirectoryURL = currentDir.appendingPathComponent("scans", isDirectory: true)
+            // 以 .app 启动时 cwd 为 "/"（只读），此时回退到 ~/Documents/scans
+            let cwd = FileManager.default.currentDirectoryPath
+            let base = cwd == "/" ? NSHomeDirectory() + "/Documents" : cwd
+            scansDirectoryURL = URL(fileURLWithPath: base).appendingPathComponent("scans", isDirectory: true)
         }
         ensureDirectoryExists()
     }
